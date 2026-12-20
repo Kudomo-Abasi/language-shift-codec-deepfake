@@ -1,0 +1,84 @@
+{
+  "config": {
+    "model": "melcnn",
+    "seed": 2,
+    "arm": "matched_accent",
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "device": "mps",
+    "n_train": 6500,
+    "n_val": 600,
+    "torch": "2.6.0",
+    "feature": "mel",
+    "augment": false,
+    "crop_samples": 64000,
+    "sample_rate": 16000
+  },
+  "best_val_eer": 4.000000000000002,
+  "epochs_run": 12,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 0.4900174922943115,
+      "val_eer": 7.666666666666666
+    },
+    {
+      "epoch": 1,
+      "loss": 0.27115520340662735,
+      "val_eer": 6.333333333333336
+    },
+    {
+      "epoch": 2,
+      "loss": 0.19251745500931372,
+      "val_eer": 5.333333333333334
+    },
+    {
+      "epoch": 3,
+      "loss": 0.15953749366906972,
+      "val_eer": 4.666666666666665
+    },
+    {
+      "epoch": 4,
+      "loss": 0.14141724347151244,
+      "val_eer": 4.333333333333334
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1313019074705931,
+      "val_eer": 4.000000000000002
+    },
+    {
+      "epoch": 6,
+      "loss": 0.11726951694488526,
+      "val_eer": 5.333333333333334
+    },
+    {
+      "epoch": 7,
+      "loss": 0.11313380201848654,
+      "val_eer": 4.666666666666665
+    },
+    {
+      "epoch": 8,
+      "loss": 0.10213426312116476,
+      "val_eer": 5.333333333333334
+    },
+    {
+      "epoch": 9,
+      "loss": 0.09196941775542039,
+      "val_eer": 5.666666666666666
+    },
+    {
+      "epoch": 10,
+      "loss": 0.0877444989314446,
+      "val_eer": 4.333333333333334
+    },
+    {
+      "epoch": 11,
+      "loss": 0.08533233658167032,
+      "val_eer": 5.333333333333334
+    }
+  ],
+  "checkpoint": "results/recompute/gate/train_melcnn_matched_accent_s2/best.pt"
+}

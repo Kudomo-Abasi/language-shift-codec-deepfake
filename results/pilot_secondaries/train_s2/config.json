@@ -1,0 +1,17 @@
+{
+  "model": "rawnet2",
+  "seed": 2,
+  "arm": "clean",
+  "epochs": 20,
+  "batch_size": 16,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "device": "cuda",
+  "n_train": 8000,
+  "n_val": 600,
+  "torch": "2.4.0",
+  "feature": "wave",
+  "augment": false,
+  "crop_samples": 64000,
+  "sample_rate": 16000
+}

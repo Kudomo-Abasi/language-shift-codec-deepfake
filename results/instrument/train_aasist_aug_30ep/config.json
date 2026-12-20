@@ -1,0 +1,17 @@
+{
+  "model": "aasist",
+  "seed": 0,
+  "arm": "instrument",
+  "epochs": 30,
+  "batch_size": 16,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "device": "mps",
+  "n_train": 25380,
+  "n_val": 24844,
+  "torch": "2.6.0",
+  "feature": "wave",
+  "augment": true,
+  "crop_samples": 64000,
+  "sample_rate": 16000
+}

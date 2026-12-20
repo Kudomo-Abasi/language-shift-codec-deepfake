@@ -1,0 +1,146 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 7.7846353042727685,
+      "auc": 0.9716616314199396,
+      "min_tdcf": 0.5142857142857142,
+      "n": 681,
+      "n_spoof": 350,
+      "n_bona": 331
+    },
+    "B": {
+      "eer": 26.872680189900734,
+      "auc": 0.809892101855848,
+      "min_tdcf": 0.7714285714285715,
+      "n": 681,
+      "n_spoof": 350,
+      "n_bona": 331
+    },
+    "C": {
+      "eer": 15.758779264214045,
+      "auc": 0.9091973244147157,
+      "min_tdcf": 0.8913043478260869,
+      "n": 438,
+      "n_spoof": 230,
+      "n_bona": 208
+    },
+    "D": {
+      "eer": 33.56605351170568,
+      "auc": 0.7241952341137123,
+      "min_tdcf": 0.9608695652173913,
+      "n": 438,
+      "n_spoof": 230,
+      "n_bona": 208
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 7.7846353042727685,
+      "B": 26.872680189900734,
+      "C": 15.758779264214045,
+      "D": 33.56605351170568,
+      "d_acc": 7.9741439599412764,
+      "d_ch": 19.088044885627966,
+      "d_int": -1.2807706381363282
+    },
+    "n_resamples": 2000,
+    "n_resamples_skipped": 0,
+    "n_speakers_matched": 19,
+    "n_speakers_shifted": 30,
+    "n_items_matched": 681,
+    "n_items_shifted": 438,
+    "ci": {
+      "A": [
+        3.134037051339545,
+        16.700958228284918
+      ],
+      "B": [
+        22.151172774700036,
+        37.98161320272705
+      ],
+      "C": [
+        6.423554944840979,
+        22.352308770027864
+      ],
+      "D": [
+        27.904020843953102,
+        38.03635753543842
+      ],
+      "d_acc": [
+        -5.542921268947459,
+        16.182821296874792
+      ],
+      "d_ch": [
+        14.890129101673645,
+        28.100491329521986
+      ],
+      "d_int": [
+        -11.05267534031155,
+        7.662655424182329
+      ]
+    },
+    "p_d_int_gt_0": 0.42
+  },
+  "gate": {
+    "verdict": "NO-GO",
+    "reason": "interaction is below 2.0 points: the shifts are additive",
+    "d_int": -1.2807706381363282,
+    "d_int_ci": [
+      -11.05267534031155,
+      7.662655424182329
+    ],
+    "d_acc": 7.9741439599412764,
+    "d_ch": 19.088044885627966,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": false,
+      "ci_excludes_zero": false,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": true
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 681,
+  "n_shifted_utterances": 438,
+  "corpus": "mlaad_tiny_cv",
+  "arm": "cv",
+  "fold": 4,
+  "model": "melcnn",
+  "seed": 0,
+  "train": {
+    "config": {
+      "model": "melcnn",
+      "seed": 0,
+      "arm": "cv4",
+      "epochs": 10,
+      "batch_size": 32,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "device": "mps",
+      "n_train": 6000,
+      "n_val": 600,
+      "torch": "2.6.0",
+      "feature": "mel",
+      "augment": false,
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 7.333333333333335,
+    "epochs_run": 10,
+    "checkpoint": "results/recompute/cv/train_melcnn_cv4_s0/best.pt"
+  },
+  "elapsed_seconds": 529.7
+}

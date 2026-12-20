@@ -1,0 +1,79 @@
+{
+  "config": {
+    "model": "melcnn",
+    "seed": 0,
+    "arm": "codec_aug",
+    "epochs": 12,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "device": "mps",
+    "n_train": 12000,
+    "n_val": 600,
+    "torch": "2.6.0",
+    "feature": "mel",
+    "augment": false,
+    "crop_samples": 64000,
+    "sample_rate": 16000
+  },
+  "best_val_eer": 4.666666666666665,
+  "epochs_run": 11,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 0.5012479716936747,
+      "val_eer": 13.0
+    },
+    {
+      "epoch": 1,
+      "loss": 0.334614306807518,
+      "val_eer": 7.999999999999999
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2757638325889905,
+      "val_eer": 7.666666666666666
+    },
+    {
+      "epoch": 3,
+      "loss": 0.23506599968671799,
+      "val_eer": 5.666666666666666
+    },
+    {
+      "epoch": 4,
+      "loss": 0.22075238343079884,
+      "val_eer": 4.666666666666665
+    },
+    {
+      "epoch": 5,
+      "loss": 0.19005075260996818,
+      "val_eer": 5.333333333333334
+    },
+    {
+      "epoch": 6,
+      "loss": 0.1790287288526694,
+      "val_eer": 5.666666666666666
+    },
+    {
+      "epoch": 7,
+      "loss": 0.16485523141920566,
+      "val_eer": 5.333333333333334
+    },
+    {
+      "epoch": 8,
+      "loss": 0.15255092838903267,
+      "val_eer": 5.666666666666666
+    },
+    {
+      "epoch": 9,
+      "loss": 0.14774265258014202,
+      "val_eer": 5.000000000000003
+    },
+    {
+      "epoch": 10,
+      "loss": 0.1510247679154078,
+      "val_eer": 5.666666666666666
+    }
+  ],
+  "checkpoint": "results/recompute/codec_aug/train_melcnn_codec_aug_s0/best.pt"
+}

@@ -1,0 +1,180 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 5.333333333333334,
+      "auc": 0.9873666666666666,
+      "min_tdcf": 0.1316666666666667,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "B": {
+      "eer": 36.16666666666667,
+      "auc": 0.6972791666666667,
+      "min_tdcf": 0.9783333333333333,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "C": {
+      "eer": 16.000000000000004,
+      "auc": 0.8989319444444445,
+      "min_tdcf": 12.559999999999999,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "D": {
+      "eer": 43.99999999999999,
+      "auc": 0.60385,
+      "min_tdcf": 0.9816666666666668,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 5.333333333333334,
+      "B": 36.16666666666667,
+      "C": 16.000000000000004,
+      "D": 43.99999999999999,
+      "d_acc": 10.66666666666667,
+      "d_ch": 30.833333333333336,
+      "d_int": -2.833333333333348
+    },
+    "n_resamples": 2000,
+    "n_speakers_matched": 16,
+    "n_speakers_shifted": 158,
+    "n_items_matched": 1200,
+    "n_items_shifted": 1200,
+    "ci": {
+      "A": [
+        3.2501528309981857,
+        6.029686187693563
+      ],
+      "B": [
+        14.372507788909363,
+        42.92803122427598
+      ],
+      "C": [
+        11.153697937148936,
+        22.444428693800376
+      ],
+      "D": [
+        39.812057083102566,
+        47.64517960169933
+      ],
+      "d_acc": [
+        5.70378868314742,
+        17.35986327999146
+      ],
+      "d_ch": [
+        10.082754948826373,
+        37.20551987640234
+      ],
+      "d_int": [
+        -13.304464881417267,
+        21.305049713319946
+      ]
+    },
+    "p_d_int_gt_0": 0.453
+  },
+  "gate": {
+    "verdict": "NO-GO",
+    "reason": "interaction is below 2.0 points: the shifts are additive",
+    "d_int": -2.833333333333348,
+    "d_int_ci": [
+      -13.304464881417267,
+      21.305049713319946
+    ],
+    "d_acc": 10.66666666666667,
+    "d_ch": 30.833333333333336,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": false,
+      "ci_excludes_zero": false,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": true
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 1200,
+  "n_shifted_utterances": 1200,
+  "synthetic": false,
+  "corpus": "mlaad_tiny",
+  "accent_mode": "language",
+  "speaker_proxy": "audiobook",
+  "model": "rawnet2",
+  "seed": 2,
+  "splits": {
+    "fit": {
+      "name": "fit",
+      "n": 8000,
+      "n_bona": 4000,
+      "n_spoof": 4000,
+      "n_speakers": 50,
+      "n_generators": 64
+    },
+    "val": {
+      "name": "val",
+      "n": 600,
+      "n_bona": 300,
+      "n_spoof": 300,
+      "n_speakers": 13,
+      "n_generators": 62
+    },
+    "matched": {
+      "name": "matched",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 16,
+      "n_generators": 64
+    },
+    "shifted": {
+      "name": "shifted",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 158,
+      "n_generators": 15
+    }
+  },
+  "train": {
+    "config": {
+      "model": "rawnet2",
+      "seed": 2,
+      "arm": "clean",
+      "epochs": 20,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "device": "cuda",
+      "n_train": 8000,
+      "n_val": 600,
+      "torch": "2.4.0",
+      "feature": "wave",
+      "augment": false,
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 6.000000000000003,
+    "epochs_run": 20,
+    "checkpoint": "/workspace/thesis-v4/results/pilot/train_s2/best.pt"
+  },
+  "elapsed_seconds": 256.8
+}

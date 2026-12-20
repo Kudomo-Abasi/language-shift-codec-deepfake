@@ -1,0 +1,17 @@
+{
+  "model": "aasist",
+  "seed": 0,
+  "arm": "instrument",
+  "epochs": 100,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "device": "cuda",
+  "n_train": 25380,
+  "n_val": 10000,
+  "torch": "2.4.0",
+  "feature": "wave",
+  "augment": true,
+  "crop_samples": 64000,
+  "sample_rate": 16000
+}

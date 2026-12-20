@@ -1,0 +1,181 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 37.66666666666667,
+      "auc": 0.69293125,
+      "min_tdcf": 0.7991666666666667,
+      "n": 2400,
+      "n_spoof": 1200,
+      "n_bona": 1200
+    },
+    "B": {
+      "eer": 38.5,
+      "auc": 0.6841409722222223,
+      "min_tdcf": 0.83,
+      "n": 2400,
+      "n_spoof": 1200,
+      "n_bona": 1200
+    },
+    "C": {
+      "eer": 46.916666666666664,
+      "auc": 0.5557572916666667,
+      "min_tdcf": 1.9425,
+      "n": 2400,
+      "n_spoof": 1200,
+      "n_bona": 1200
+    },
+    "D": {
+      "eer": 47.0,
+      "auc": 0.5445069444444445,
+      "min_tdcf": 1.6266666666666667,
+      "n": 2400,
+      "n_spoof": 1200,
+      "n_bona": 1200
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 37.66666666666667,
+      "B": 38.5,
+      "C": 46.916666666666664,
+      "D": 47.0,
+      "d_acc": 9.249999999999993,
+      "d_ch": 0.8333333333333286,
+      "d_int": -0.7499999999999929
+    },
+    "n_resamples": 2000,
+    "n_resamples_skipped": 0,
+    "n_speakers_matched": 16,
+    "n_speakers_shifted": 192,
+    "n_items_matched": 2400,
+    "n_items_shifted": 2400,
+    "ci": {
+      "A": [
+        12.241102856940095,
+        40.373664926840476
+      ],
+      "B": [
+        12.065260081601718,
+        40.95634354190218
+      ],
+      "C": [
+        40.95395743610694,
+        52.132735402249715
+      ],
+      "D": [
+        41.86748012931068,
+        52.15307820682345
+      ],
+      "d_acc": [
+        2.5226635207083725,
+        36.95561670079577
+      ],
+      "d_ch": [
+        -0.7521558262486426,
+        1.2905128606417164
+      ],
+      "d_int": [
+        -1.622094452787763,
+        1.817203992804662
+      ]
+    },
+    "p_d_int_gt_0": 0.4305
+  },
+  "gate": {
+    "verdict": "NO-GO",
+    "reason": "interaction is below 2.0 points: the shifts are additive",
+    "d_int": -0.7499999999999929,
+    "d_int_ci": [
+      -1.622094452787763,
+      1.817203992804662
+    ],
+    "d_acc": 9.249999999999993,
+    "d_ch": 0.8333333333333286,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": false,
+      "ci_excludes_zero": false,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": true
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 2400,
+  "n_shifted_utterances": 2400,
+  "synthetic": false,
+  "corpus": "mlaad_paired",
+  "accent_mode": "language",
+  "speaker_proxy": "audiobook",
+  "model": "aasist",
+  "seed": 0,
+  "splits": {
+    "fit": {
+      "name": "fit",
+      "n": 7795,
+      "n_bona": 3795,
+      "n_spoof": 4000,
+      "n_speakers": 50,
+      "n_generators": 12
+    },
+    "val": {
+      "name": "val",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 13,
+      "n_generators": 12
+    },
+    "matched": {
+      "name": "matched",
+      "n": 2400,
+      "n_bona": 1200,
+      "n_spoof": 1200,
+      "n_speakers": 16,
+      "n_generators": 12
+    },
+    "shifted": {
+      "name": "shifted",
+      "n": 2400,
+      "n_bona": 1200,
+      "n_spoof": 1200,
+      "n_speakers": 192,
+      "n_generators": 12
+    }
+  },
+  "train": {
+    "config": {
+      "model": "aasist",
+      "seed": 0,
+      "arm": "clean",
+      "epochs": 40,
+      "batch_size": 64,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "device": "cuda",
+      "n_train": 7795,
+      "n_val": 1200,
+      "torch": "2.4.0+cu121",
+      "feature": "wave",
+      "augment": false,
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 36.83333333333333,
+    "epochs_run": 20,
+    "checkpoint": "results/pilot/aasist/g711_alaw/train_aasist_s0/best.pt"
+  },
+  "elapsed_seconds": 475.8
+}

@@ -1,0 +1,39 @@
+{
+  "config": {
+    "model": "wav2vec2",
+    "seed": 0,
+    "arm": "instrument",
+    "epochs": 3,
+    "batch_size": 4,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "device": "mps",
+    "n_train": 8000,
+    "n_val": 4000,
+    "torch": "2.6.0",
+    "feature": "wave",
+    "augment": true,
+    "crop_samples": 64000,
+    "sample_rate": 16000
+  },
+  "best_val_eer": 0.24703761629037996,
+  "epochs_run": 3,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 0.1332147158490261,
+      "val_eer": 0.7271813916407193
+    },
+    {
+      "epoch": 1,
+      "loss": 0.03386846671435705,
+      "val_eer": 0.24703761629037996
+    },
+    {
+      "epoch": 2,
+      "loss": 0.021855960661709105,
+      "val_eer": 0.43834940365906105
+    }
+  ],
+  "checkpoint": "results/instrument_wav2vec2/train_wav2vec2/best.pt"
+}

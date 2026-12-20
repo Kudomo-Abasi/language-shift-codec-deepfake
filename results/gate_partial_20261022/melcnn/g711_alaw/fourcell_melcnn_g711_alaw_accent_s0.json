@@ -1,0 +1,182 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 2.000000000000001,
+      "auc": 0.9982583333333334,
+      "min_tdcf": 0.06999999999999995,
+      "n": 1500,
+      "n_spoof": 1200,
+      "n_bona": 300
+    },
+    "B": {
+      "eer": 27.708333333333336,
+      "auc": 0.8085180555555556,
+      "min_tdcf": 0.8833333333333333,
+      "n": 1500,
+      "n_spoof": 1200,
+      "n_bona": 300
+    },
+    "C": {
+      "eer": 1.69804526748971,
+      "auc": 0.9990294924554184,
+      "min_tdcf": 0.04083333333333339,
+      "n": 1443,
+      "n_spoof": 1200,
+      "n_bona": 243
+    },
+    "D": {
+      "eer": 29.648148148148145,
+      "auc": 0.7816375171467764,
+      "min_tdcf": 0.91,
+      "n": 1443,
+      "n_spoof": 1200,
+      "n_bona": 243
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 2.000000000000001,
+      "B": 27.708333333333336,
+      "C": 1.69804526748971,
+      "D": 29.648148148148145,
+      "d_acc": -0.3019547325102909,
+      "d_ch": 25.708333333333336,
+      "d_int": 2.2417695473251005
+    },
+    "n_resamples": 2000,
+    "n_resamples_skipped": 0,
+    "n_speakers_matched": 16,
+    "n_speakers_shifted": 41,
+    "n_items_matched": 1500,
+    "n_items_shifted": 1443,
+    "ci": {
+      "A": [
+        0.0,
+        6.124346985366136
+      ],
+      "B": [
+        19.57684187120883,
+        32.808055518754436
+      ],
+      "C": [
+        1.0329893016074025,
+        2.7636290039585694
+      ],
+      "D": [
+        23.08488481274029,
+        34.87554135943414
+      ],
+      "d_acc": [
+        -4.204609996925418,
+        1.9438077663359519
+      ],
+      "d_ch": [
+        16.170550568355484,
+        31.222070756632288
+      ],
+      "d_int": [
+        -6.9891624313641465,
+        13.424869098980253
+      ]
+    },
+    "p_d_int_gt_0": 0.6505
+  },
+  "gate": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "interaction CI includes zero",
+    "d_int": 2.2417695473251005,
+    "d_int_ci": [
+      -6.9891624313641465,
+      13.424869098980253
+    ],
+    "d_acc": -0.3019547325102909,
+    "d_ch": 25.708333333333336,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": false,
+      "ci_excludes_zero": false,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": false
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 1500,
+  "n_shifted_utterances": 1443,
+  "synthetic": false,
+  "corpus": "mlaad_paired_gate_accent",
+  "arm": "accent",
+  "accent_mode": "language",
+  "speaker_proxy": "audiobook",
+  "model": "melcnn",
+  "seed": 0,
+  "splits": {
+    "fit": {
+      "name": "fit",
+      "n": 7563,
+      "n_bona": 3563,
+      "n_spoof": 4000,
+      "n_speakers": 209,
+      "n_generators": 12
+    },
+    "val": {
+      "name": "val",
+      "n": 1194,
+      "n_bona": 594,
+      "n_spoof": 600,
+      "n_speakers": 12,
+      "n_generators": 12
+    },
+    "matched": {
+      "name": "matched",
+      "n": 1500,
+      "n_bona": 300,
+      "n_spoof": 1200,
+      "n_speakers": 16,
+      "n_generators": 12
+    },
+    "shifted": {
+      "name": "shifted",
+      "n": 1443,
+      "n_bona": 243,
+      "n_spoof": 1200,
+      "n_speakers": 41,
+      "n_generators": 12
+    }
+  },
+  "train": {
+    "config": {
+      "model": "melcnn",
+      "seed": 0,
+      "arm": "accent",
+      "epochs": 40,
+      "batch_size": 64,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "device": "cuda",
+      "n_train": 7563,
+      "n_val": 1194,
+      "torch": "2.4.0+cu121",
+      "feature": "mel",
+      "augment": false,
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 1.6750841750841776,
+    "epochs_run": 32,
+    "checkpoint": "results/gate/melcnn/g711_alaw/train_melcnn_accent_s0/best.pt"
+  },
+  "elapsed_seconds": 211.8
+}

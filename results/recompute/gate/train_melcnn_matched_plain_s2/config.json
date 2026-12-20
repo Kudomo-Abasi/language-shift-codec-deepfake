@@ -1,0 +1,17 @@
+{
+  "model": "melcnn",
+  "seed": 2,
+  "arm": "matched_plain",
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "device": "mps",
+  "n_train": 6500,
+  "n_val": 600,
+  "torch": "2.6.0",
+  "feature": "mel",
+  "augment": false,
+  "crop_samples": 64000,
+  "sample_rate": 16000
+}

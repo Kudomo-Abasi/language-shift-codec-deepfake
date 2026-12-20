@@ -1,0 +1,180 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 5.500000000000002,
+      "auc": 0.9806,
+      "min_tdcf": 0.13666666666666671,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "B": {
+      "eer": 14.833333333333332,
+      "auc": 0.9252666666666667,
+      "min_tdcf": 0.5349999999999999,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "C": {
+      "eer": 11.5,
+      "auc": 0.9412416666666666,
+      "min_tdcf": 0.5349999999999999,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "D": {
+      "eer": 29.000000000000004,
+      "auc": 0.78975,
+      "min_tdcf": 0.895,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 5.500000000000002,
+      "B": 14.833333333333332,
+      "C": 11.5,
+      "D": 29.000000000000004,
+      "d_acc": 5.999999999999998,
+      "d_ch": 9.33333333333333,
+      "d_int": 8.166666666666673
+    },
+    "n_resamples": 2000,
+    "n_speakers_matched": 16,
+    "n_speakers_shifted": 160,
+    "n_items_matched": 1200,
+    "n_items_shifted": 1200,
+    "ci": {
+      "A": [
+        2.1677842014549755,
+        8.02264317889318
+      ],
+      "B": [
+        11.629260842168156,
+        22.125211466165414
+      ],
+      "C": [
+        7.794724174125769,
+        16.833992494442427
+      ],
+      "D": [
+        24.25169824883545,
+        35.175393062977676
+      ],
+      "d_acc": [
+        1.793598057842274,
+        12.176662368547571
+      ],
+      "d_ch": [
+        8.127656290990497,
+        15.976135324412784
+      ],
+      "d_int": [
+        0.11598036123276854,
+        13.766639816562652
+      ]
+    },
+    "p_d_int_gt_0": 0.9755
+  },
+  "gate": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "interaction does not exceed the larger main effect",
+    "d_int": 8.166666666666673,
+    "d_int_ci": [
+      0.11598036123276854,
+      13.766639816562652
+    ],
+    "d_acc": 5.999999999999998,
+    "d_ch": 9.33333333333333,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": true,
+      "ci_excludes_zero": true,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": false
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 1200,
+  "n_shifted_utterances": 1200,
+  "synthetic": false,
+  "corpus": "mlaad_tiny",
+  "accent_mode": "language",
+  "speaker_proxy": "audiobook",
+  "model": "lcnn",
+  "seed": 0,
+  "splits": {
+    "fit": {
+      "name": "fit",
+      "n": 7795,
+      "n_bona": 3795,
+      "n_spoof": 4000,
+      "n_speakers": 50,
+      "n_generators": 64
+    },
+    "val": {
+      "name": "val",
+      "n": 600,
+      "n_bona": 300,
+      "n_spoof": 300,
+      "n_speakers": 13,
+      "n_generators": 62
+    },
+    "matched": {
+      "name": "matched",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 16,
+      "n_generators": 64
+    },
+    "shifted": {
+      "name": "shifted",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 160,
+      "n_generators": 15
+    }
+  },
+  "train": {
+    "config": {
+      "model": "lcnn",
+      "seed": 0,
+      "arm": "clean",
+      "epochs": 20,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "device": "cuda",
+      "n_train": 7795,
+      "n_val": 600,
+      "torch": "2.4.0",
+      "feature": "wave",
+      "augment": false,
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 4.666666666666665,
+    "epochs_run": 13,
+    "checkpoint": "/workspace/thesis-v4/results/pilot/train_s0/best.pt"
+  },
+  "elapsed_seconds": 867.4
+}

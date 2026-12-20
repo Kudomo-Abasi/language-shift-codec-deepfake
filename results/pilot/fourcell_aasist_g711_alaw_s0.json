@@ -1,0 +1,178 @@
+{
+  "codec": "g711_alaw",
+  "cells": {
+    "A": "matched accent, clean channel",
+    "B": "matched accent, codec channel",
+    "C": "shifted accent, clean channel",
+    "D": "shifted accent, codec channel"
+  },
+  "metrics": {
+    "A": {
+      "eer": 42.666666666666664,
+      "auc": 0.6152194444444444,
+      "min_tdcf": 1.3033333333333335,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "B": {
+      "eer": 42.666666666666664,
+      "auc": 0.6122222222222222,
+      "min_tdcf": 1.305,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "C": {
+      "eer": 47.16666666666667,
+      "auc": 0.5450833333333334,
+      "min_tdcf": 4.143333333333333,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    },
+    "D": {
+      "eer": 47.0,
+      "auc": 0.5465666666666666,
+      "min_tdcf": 4.46,
+      "n": 1200,
+      "n_spoof": 600,
+      "n_bona": 600
+    }
+  },
+  "bootstrap": {
+    "point": {
+      "A": 42.666666666666664,
+      "B": 42.666666666666664,
+      "C": 47.16666666666667,
+      "D": 47.0,
+      "d_acc": 4.500000000000007,
+      "d_ch": 0.0,
+      "d_int": -0.1666666666666714
+    },
+    "n_resamples": 2000,
+    "n_speakers_matched": 16,
+    "n_speakers_shifted": 160,
+    "n_items_matched": 1200,
+    "n_items_shifted": 1200,
+    "ci": {
+      "A": [
+        9.217700695830716,
+        46.66676216248012
+      ],
+      "B": [
+        9.594696505518973,
+        47.94186743946599
+      ],
+      "C": [
+        40.73770823717695,
+        54.50870877070232
+      ],
+      "D": [
+        40.50888400709962,
+        54.24410329396753
+      ],
+      "d_acc": [
+        -3.425396500638162,
+        40.4652409461179
+      ],
+      "d_ch": [
+        -0.926362683438153,
+        1.4785222540168363
+      ],
+      "d_int": [
+        -2.7304273398878207,
+        1.0071460966528047
+      ]
+    },
+    "p_d_int_gt_0": 0.107
+  },
+  "gate": {
+    "verdict": "NO-GO",
+    "reason": "interaction is below 2.0 points: the shifts are additive",
+    "d_int": -0.1666666666666714,
+    "d_int_ci": [
+      -2.7304273398878207,
+      1.0071460966528047
+    ],
+    "d_acc": 4.500000000000007,
+    "d_ch": 0.0,
+    "thresholds": {
+      "go": 5.0,
+      "no_go": 2.0
+    },
+    "checks": {
+      "above_go_threshold": false,
+      "ci_excludes_zero": false,
+      "exceeds_main_effects": false,
+      "below_no_go_threshold": true
+    },
+    "secondary_gate": {
+      "threshold": 3.0,
+      "note": "accent-aware augmentation must reproduce a >=3 point EER gain in cell C vs A; measured by the training comparison"
+    }
+  },
+  "n_matched_utterances": 1200,
+  "n_shifted_utterances": 1200,
+  "synthetic": false,
+  "corpus": "mlaad_tiny",
+  "accent_mode": "language",
+  "speaker_proxy": "audiobook",
+  "model": "aasist",
+  "seed": 0,
+  "splits": {
+    "fit": {
+      "name": "fit",
+      "n": 6000,
+      "n_bona": 3000,
+      "n_spoof": 3000,
+      "n_speakers": 50,
+      "n_generators": 64
+    },
+    "val": {
+      "name": "val",
+      "n": 600,
+      "n_bona": 300,
+      "n_spoof": 300,
+      "n_speakers": 13,
+      "n_generators": 62
+    },
+    "matched": {
+      "name": "matched",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 16,
+      "n_generators": 64
+    },
+    "shifted": {
+      "name": "shifted",
+      "n": 1200,
+      "n_bona": 600,
+      "n_spoof": 600,
+      "n_speakers": 160,
+      "n_generators": 15
+    }
+  },
+  "train": {
+    "config": {
+      "model": "aasist",
+      "seed": 0,
+      "arm": "clean",
+      "epochs": 20,
+      "batch_size": 16,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "device": "mps",
+      "n_train": 6000,
+      "n_val": 600,
+      "torch": "2.6.0",
+      "crop_samples": 64000,
+      "sample_rate": 16000
+    },
+    "best_val_eer": 30.333333333333336,
+    "epochs_run": 13,
+    "checkpoint": "results/pilot/train/best.pt"
+  },
+  "elapsed_seconds": 2254.3
+}

@@ -1,0 +1,309 @@
+{
+  "manifest": "results/pilot_melcnn/manifest.csv",
+  "seed": 0,
+  "test_fraction": 0.3,
+  "counts": {
+    "train_originals": 3632,
+    "heldout_originals": 3758,
+    "heldout_fakes": 3992,
+    "heldout_speakers": 76
+  },
+  "originals_heldout": {
+    "balanced_accuracy": 0.631,
+    "ci95": [
+      0.5391,
+      0.929
+    ]
+  },
+  "fakes_heldout": {
+    "balanced_accuracy": 0.6173,
+    "ci95": [
+      0.5847,
+      0.639
+    ]
+  },
+  "signal_survival_fraction": 0.9782,
+  "label_permuted_control": {
+    "fakes_balanced_accuracy": 0.536
+  },
+  "per_generator": {
+    "CaroTTS": {
+      "n": 31,
+      "balanced_accuracy": 0.9032
+    },
+    "Cartesia.ai (Sonic-3)": {
+      "n": 91,
+      "balanced_accuracy": 0.5713
+    },
+    "Chatterbox": {
+      "n": 57,
+      "balanced_accuracy": 0.7895
+    },
+    "Chatterbox Multilingual": {
+      "n": 22,
+      "balanced_accuracy": 0.6818
+    },
+    "DeepGram": {
+      "n": 61,
+      "balanced_accuracy": 0.4426
+    },
+    "Edge-TTS": {
+      "n": 97,
+      "balanced_accuracy": 0.3899
+    },
+    "FireRedTTS-2.0": {
+      "n": 59,
+      "balanced_accuracy": 0.678
+    },
+    "FishTTS": {
+      "n": 83,
+      "balanced_accuracy": 0.7389
+    },
+    "Higgs-Audio-V2": {
+      "n": 72,
+      "balanced_accuracy": 0.8204
+    },
+    "Index-TTS-1.5": {
+      "n": 54,
+      "balanced_accuracy": 0.8889
+    },
+    "Index-TTS-2.0": {
+      "n": 57,
+      "balanced_accuracy": 0.6491
+    },
+    "Indri-TTS-0.1": {
+      "n": 56,
+      "balanced_accuracy": 0.7321
+    },
+    "Kani-TTS-370M": {
+      "n": 83,
+      "balanced_accuracy": 0.5833
+    },
+    "Kartoffelbox": {
+      "n": 23,
+      "balanced_accuracy": 0.6522
+    },
+    "Kitten-TTS-Nano-0.1": {
+      "n": 52,
+      "balanced_accuracy": 0.4231
+    },
+    "Kitten-TTS-Nano-0.2": {
+      "n": 53,
+      "balanced_accuracy": 0.566
+    },
+    "Kyutai-TTS": {
+      "n": 53,
+      "balanced_accuracy": 0.5849
+    },
+    "Llasa-1B-Multilingual": {
+      "n": 76,
+      "balanced_accuracy": 0.4346
+    },
+    "Llasa-8B": {
+      "n": 47,
+      "balanced_accuracy": 0.4255
+    },
+    "Mars5": {
+      "n": 55,
+      "balanced_accuracy": 0.6545
+    },
+    "Marvis-TTS": {
+      "n": 64,
+      "balanced_accuracy": 0.8438
+    },
+    "MatchaTTS": {
+      "n": 54,
+      "balanced_accuracy": 0.5185
+    },
+    "Maya1 TTS": {
+      "n": 53,
+      "balanced_accuracy": 0.3396
+    },
+    "MegaTTS3": {
+      "n": 57,
+      "balanced_accuracy": 0.2632
+    },
+    "MeloTTS": {
+      "n": 59,
+      "balanced_accuracy": 0.5254
+    },
+    "Metavoice-1B": {
+      "n": 63,
+      "balanced_accuracy": 0.8889
+    },
+    "Microsoft VibeVoice 1.5B": {
+      "n": 56,
+      "balanced_accuracy": 0.5536
+    },
+    "Microsoft VibeVoice Large": {
+      "n": 50,
+      "balanced_accuracy": 0.44
+    },
+    "MiniCPM-o-2.6": {
+      "n": 66,
+      "balanced_accuracy": 0.6061
+    },
+    "NVidia Magpie-TTS Multilingual": {
+      "n": 28,
+      "balanced_accuracy": 0.4286
+    },
+    "Nari Dia-1.6B": {
+      "n": 51,
+      "balanced_accuracy": 0.451
+    },
+    "Nari Dia2": {
+      "n": 53,
+      "balanced_accuracy": 0.8491
+    },
+    "NeuTTS-Air": {
+      "n": 58,
+      "balanced_accuracy": 0.6552
+    },
+    "OpenVoiceV2": {
+      "n": 54,
+      "balanced_accuracy": 0.5
+    },
+    "Openaudio-S1-Mini": {
+      "n": 41,
+      "balanced_accuracy": 0.8537
+    },
+    "OuteTTS": {
+      "n": 90,
+      "balanced_accuracy": 0.6441
+    },
+    "Qwen2.5-Omni": {
+      "n": 53,
+      "balanced_accuracy": 0.7358
+    },
+    "RVC": {
+      "n": 83,
+      "balanced_accuracy": 0.5427
+    },
+    "Resemble.ai (April 12th, 2025)": {
+      "n": 96,
+      "balanced_accuracy": 0.5465
+    },
+    "Ringg Squirrel TTS v1.0": {
+      "n": 66,
+      "balanced_accuracy": 0.3939
+    },
+    "SoulX-Podcast": {
+      "n": 62,
+      "balanced_accuracy": 0.7742
+    },
+    "Spark-TTS-0.5B": {
+      "n": 54,
+      "balanced_accuracy": 0.7222
+    },
+    "Step-Audio-EditX": {
+      "n": 54,
+      "balanced_accuracy": 0.6852
+    },
+    "Supertonic": {
+      "n": 58,
+      "balanced_accuracy": 0.4655
+    },
+    "Veena": {
+      "n": 59,
+      "balanced_accuracy": 0.2542
+    },
+    "VoxCPM-0.5B": {
+      "n": 50,
+      "balanced_accuracy": 0.66
+    },
+    "VoxCPM-1.5": {
+      "n": 62,
+      "balanced_accuracy": 0.5968
+    },
+    "Voxtream": {
+      "n": 55,
+      "balanced_accuracy": 0.6727
+    },
+    "WhisperSpeech": {
+      "n": 48,
+      "balanced_accuracy": 0.6875
+    },
+    "ZipVoice": {
+      "n": 54,
+      "balanced_accuracy": 0.6296
+    },
+    "e2-tts": {
+      "n": 50,
+      "balanced_accuracy": 0.56
+    },
+    "f5-tts": {
+      "n": 48,
+      "balanced_accuracy": 0.5208
+    },
+    "facebook_mms-tts-deu": {
+      "n": 34,
+      "balanced_accuracy": 0.0
+    },
+    "facebook_mms-tts-eng": {
+      "n": 59,
+      "balanced_accuracy": 0.5085
+    },
+    "griffin_lim": {
+      "n": 84,
+      "balanced_accuracy": 0.577
+    },
+    "kokoro": {
+      "n": 57,
+      "balanced_accuracy": 0.5789
+    },
+    "microsoft_speecht5_tts": {
+      "n": 49,
+      "balanced_accuracy": 1.0
+    },
+    "minimax_speech-02-turbo": {
+      "n": 64,
+      "balanced_accuracy": 0.4844
+    },
+    "minimax_speech-2.6-hd": {
+      "n": 57,
+      "balanced_accuracy": 0.5263
+    },
+    "optispeech": {
+      "n": 55,
+      "balanced_accuracy": 0.1091
+    },
+    "orpheus-tts-0.1-finetune": {
+      "n": 55,
+      "balanced_accuracy": 0.2909
+    },
+    "parler_tts_large_v1": {
+      "n": 55,
+      "balanced_accuracy": 0.7818
+    },
+    "parler_tts_mini_v0.1": {
+      "n": 56,
+      "balanced_accuracy": 0.7321
+    },
+    "parler_tts_mini_v1": {
+      "n": 61,
+      "balanced_accuracy": 0.7213
+    },
+    "sesame_csm": {
+      "n": 61,
+      "balanced_accuracy": 0.6393
+    },
+    "suno_bark": {
+      "n": 51,
+      "balanced_accuracy": 0.6471
+    },
+    "suno_bark-small": {
+      "n": 59,
+      "balanced_accuracy": 0.6102
+    },
+    "vixTTS": {
+      "n": 55,
+      "balanced_accuracy": 0.6
+    },
+    "zonosTTS-v0.1": {
+      "n": 49,
+      "balanced_accuracy": 0.6939
+    }
+  },
+  "interpretation_gate": "originals balanced accuracy must clear 0.75 before the fake number is read; below that the classifier is not measuring language",
+  "device": "cpu"
+}

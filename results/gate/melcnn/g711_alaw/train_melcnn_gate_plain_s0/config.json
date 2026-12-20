@@ -1,0 +1,17 @@
+{
+  "model": "melcnn",
+  "seed": 0,
+  "arm": "gate_plain",
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "device": "cuda",
+  "n_train": 7795,
+  "n_val": 1200,
+  "torch": "2.4.0",
+  "feature": "mel",
+  "augment": false,
+  "crop_samples": 64000,
+  "sample_rate": 16000
+}
