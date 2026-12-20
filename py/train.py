@@ -59,21 +59,37 @@ def train_one(model_name: str, train_records: Sequence[Record],
               patience: int = config.EARLY_STOP_PATIENCE,
               feature: str = "wave",
               augment: bool = False,
-              crop_samples: int = config.CROP_SAMPLES) -> Dict[str, object]:
+              crop_samples: int = config.CROP_SAMPLES,
+              recipe: str = "pipeline") -> Dict[str, object]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     set_seed(seed)
 
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     model = build_model(model_name).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
-    criterion = nn.CrossEntropyLoss()
-
+    official = recipe == "official"
     train_loader = make_loader(train_records, batch_size=batch_size, train=True,
                                seed=seed, num_workers=num_workers,
                                feature=feature, augment=augment,
-                               crop_samples=crop_samples)
+                               crop_samples=crop_samples,
+                               balanced=not official)
+    if official:
+        # clovaai/aasist main.py + config/AASIST.conf: Adam(1e-4, wd 1e-4),
+        # cosine annealing per step down to 5e-6, cross-entropy weighted
+        # 0.1 spoof / 0.9 bona fide instead of class-balanced sampling, no
+        # gradient clipping. Here class 0 is bona fide and class 1 spoof.
+        opt = torch.optim.Adam(model.parameters(), lr=lr, betas=(0.9, 0.999),
+                               weight_decay=weight_decay, amsgrad=False)
+        total_steps = max(1, epochs * len(train_loader))
+        lr_min = 5e-6
+        sched = torch.optim.lr_scheduler.LambdaLR(
+            opt, lambda step: lr_min / lr + (1 - lr_min / lr) * 0.5 * (
+                1 + np.cos(np.pi * min(step, total_steps) / total_steps)))
+        criterion = nn.CrossEntropyLoss(weight=torch.tensor([0.9, 0.1], device=device))
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
+        criterion = nn.CrossEntropyLoss()
     val_loader = make_loader(val_records, batch_size=batch_size, train=False,
                              seed=seed, num_workers=num_workers,
                              feature=feature, crop_samples=crop_samples)
@@ -85,6 +101,7 @@ def train_one(model_name: str, train_records: Sequence[Record],
         "n_val": len(val_records), "torch": torch.__version__,
         "feature": feature, "augment": augment,
         "crop_samples": crop_samples, "sample_rate": config.SAMPLE_RATE,
+        "recipe": recipe,
     }
     (out_dir / "config.json").write_text(json.dumps(run_config, indent=2))
 
@@ -101,11 +118,15 @@ def train_one(model_name: str, train_records: Sequence[Record],
             opt.zero_grad(set_to_none=True)
             loss = criterion(model(wave), label)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            if not official:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             opt.step()
+            if official:
+                sched.step()
             total += float(loss.item()) * len(label)
             seen += len(label)
-        sched.step()
+        if not official:
+            sched.step()
 
         val = evaluate_loader(model, val_loader, device)
         history.append({"epoch": epoch, "loss": total / max(seen, 1),
@@ -116,6 +137,10 @@ def train_one(model_name: str, train_records: Sequence[Record],
             best_eer = val["eer"]
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             bad_epochs = 0
+            # Saved on every improvement, so a run cut short (a rented box
+            # running out of credit) still leaves its best checkpoint.
+            torch.save(best_state, out_dir / "best.pt")
+            (out_dir / "history.json").write_text(json.dumps(history, indent=2))
         else:
             bad_epochs += 1
         if bad_epochs >= patience:

@@ -42,6 +42,8 @@ from .manifests import Record
 
 # Jung et al. 2022, Table II (ASVspoof 2019 LA eval, with RawBoost).
 PUBLISHED = {"aasist": {"eer": 0.83, "min_tdcf": 0.0079}}
+# The published network itself (models/aasist_official.py) is held to the same reference.
+PUBLISHED["aasist_official"] = PUBLISHED["aasist"]
 TOLERANCE_EER = 3.0
 
 
@@ -100,8 +102,11 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--augment", action="store_true",
                     help="apply RawBoost-style augmentation during training")
-    ap.add_argument("--feature", default="wave", choices=("wave", "mel"),
+    ap.add_argument("--feature", default="wave", choices=("wave", "wave_raw", "mel"),
                     help="input feature; melcnn uses cached log-mel")
+    ap.add_argument("--recipe", default="pipeline", choices=("pipeline", "official"),
+                    help="official: the published AASIST optimiser, schedule and loss "
+                         "(use with --feature wave_raw, --lr 1e-4, --batch-size 24)")
     ap.add_argument("--device", default="mps")
     ap.add_argument("--out", default=str(config.RESULTS_DIR / "instrument"))
     args = ap.parse_args()
@@ -135,7 +140,7 @@ def main() -> None:
         seed=0, epochs=args.epochs, batch_size=args.batch_size, lr=args.lr,
         patience=args.patience, num_workers=args.workers,
         feature=args.feature, augment=args.augment,
-        device=args.device, arm="instrument",
+        recipe=args.recipe, device=args.device, arm="instrument",
     )
     print("best dev EER:", train_result["best_val_eer"], flush=True)
 

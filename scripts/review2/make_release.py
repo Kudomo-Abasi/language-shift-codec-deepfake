@@ -112,6 +112,21 @@ attribution to the corpus authors.
 """
 
 
+CITATION = """cff-version: 1.2.0
+message: "If you use this code, please cite the thesis it accompanies."
+title: "Language Shift and Channel Compression in Audio Deepfake Detection: code and release bundle"
+type: software
+license: MIT
+authors:
+  - family-names: "Akpan Ekpo"
+    given-names: "Kudomo-Abasi"
+    affiliation: "Near East University"
+repository-code: "https://github.com/Kudomo-Abasi/language-shift-codec-deepfake"
+version: "1.0.0"
+date-released: "2026-12-22"
+"""
+
+
 def main() -> None:
     # Rebuild in place but keep the git repository the bundle is published from.
     OUT.mkdir(exist_ok=True)
@@ -124,11 +139,12 @@ def main() -> None:
         if not p.is_file():
             continue
         if p.name in KEEP or p.name.startswith("fourcell_") or "review2" in p.parts \
+                or "instrument_official" in p.parts \
                 or p.name.startswith("accent_survival"):
             copy(p)
             n += 1
     for d in ("py", "scripts", "tests"):
-        for p in (ROOT / d).rglob("*.py"):
+        for p in sorted((ROOT / d).rglob("*.py")) + sorted((ROOT / d).rglob("*.sh")):
             if "__pycache__" not in p.parts:
                 copy(p)
                 n += 1
@@ -158,6 +174,7 @@ def main() -> None:
 
     (OUT / "README.md").write_text(README, encoding="utf-8")
     (OUT / "LICENSE").write_text(LICENSE, encoding="utf-8")
+    (OUT / "CITATION.cff").write_text(CITATION, encoding="utf-8")
     sums = [f"{sha256(p)}  {p.relative_to(OUT)}"
             for p in sorted(OUT.rglob("*"))
             if p.is_file() and p.name != "SHA256SUMS" and ".git" not in p.relative_to(OUT).parts]

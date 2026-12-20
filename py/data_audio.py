@@ -77,6 +77,7 @@ def _default_path(rec: Record) -> Path:
 
 
 MEL_FRAMES = config.CROP_SAMPLES // 256
+RAW_CROP_SAMPLES = 64_600  # nb_samp in clovaai/aasist config/AASIST.conf
 
 
 def crop_or_pad_frames(feat: np.ndarray, n: int,
@@ -169,6 +170,11 @@ class AudioDataset(Dataset):
             feat = (feat - feat.mean()) / (feat.std() + 1e-5)
             return torch.from_numpy(feat), torch.tensor(float(rec.label)), rec.utt_id
         wave = load_wave(path)
+        if self.feature == "wave_raw":
+            # The published AASIST recipe (clovaai/aasist): 64,600 samples fed
+            # as decoded, with no peak scaling and no augmentation.
+            wave = crop_or_pad(wave, RAW_CROP_SAMPLES, self._rng, random_crop=self.train)
+            return torch.from_numpy(wave.astype(np.float32)), torch.tensor(float(rec.label)), rec.utt_id
         wave = crop_or_pad(wave, self.crop_samples, self._rng, random_crop=self.train)
         if self.augment:
             wave = rawboost(wave, self._rng)

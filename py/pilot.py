@@ -225,6 +225,9 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--feature", default=None,
                     help="wave | mel; defaults to mel for the melcnn model")
+    ap.add_argument("--recipe", default="pipeline", choices=("pipeline", "official"),
+                    help="official: the published AASIST optimiser, schedule and loss "
+                         "(use with --feature wave_raw, --lr 1e-4, --batch-size 24)")
     ap.add_argument("--device", default="mps")
     ap.add_argument("--checkpoint", default=None,
                     help="evaluate this checkpoint instead of training. The "
@@ -296,7 +299,7 @@ def main() -> None:
             out_dir / f"train_{args.model}_{args.arm}_s{args.seed}",
             seed=args.seed, epochs=args.epochs, batch_size=args.batch_size,
             lr=args.lr, patience=args.patience, num_workers=args.workers,
-            feature=feature, device=args.device, arm=args.arm,
+            feature=feature, recipe=args.recipe, device=args.device, arm=args.arm,
         )
         print("best val EER:", train_result["best_val_eer"], flush=True)
 
