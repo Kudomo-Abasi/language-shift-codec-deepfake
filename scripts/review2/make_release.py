@@ -75,6 +75,9 @@ M.Sc. thesis *Language Shift and Channel Compression in Audio Deepfake
 Detection: A Four-Cell Interaction Study* (Near East University, 2026).
 Appendix C of the thesis describes this release.
 
+Archived on Zenodo: v1.0.0 is https://doi.org/10.5281/zenodo.25465739; the
+concept DOI https://doi.org/10.5281/zenodo.25465738 resolves to the latest version.
+
 ## Contents
 
 - `py/` — the pipeline: corpus manifests, codec simulation, features, the four
@@ -131,7 +134,7 @@ def main() -> None:
     # Rebuild in place but keep the git repository the bundle is published from.
     OUT.mkdir(exist_ok=True)
     for child in OUT.iterdir():
-        if child.name == ".git":
+        if child.name in (".git", ".gitignore"):
             continue
         shutil.rmtree(child) if child.is_dir() else child.unlink()
     n = 0
