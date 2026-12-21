@@ -45,10 +45,22 @@ def main() -> None:
                     help="mel|wave; defaults by model as in pilot.py")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="mps")
+    ap.add_argument("--fullscale-manifest", default=None,
+                    help="score the full-scale paired split instead: rebuild it "
+                         "from this run manifest (review 2, item 7); the fakes "
+                         "come from scripts/recompute/fetch_fullscale_eval.py")
     args = ap.parse_args()
 
     t0 = time.time()
-    fit, val, matched, shifted, records = tiny_splits(args.seed, args.eval_cap)
+    if args.fullscale_manifest:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import fetch_fullscale_eval as F
+        records = F.records_from(Path(args.fullscale_manifest))
+        matched, shifted = F.test_splits(records, args.seed)
+        corpus = "mlaad_paired"
+    else:
+        fit, val, matched, shifted, records = tiny_splits(args.seed, args.eval_cap)
+        corpus = "mlaad_tiny"
     feature = args.feature or ("mel" if args.model == "melcnn" else "wave")
     print(f"{len(matched)} matched + {len(shifted)} shifted utterances", flush=True)
 
@@ -75,7 +87,7 @@ def main() -> None:
     sc = evaluate.score_records(model, shifted, device, clean_fn, feature=feature)
 
     results = {"model": args.model, "checkpoint": args.checkpoint,
-               "seed": args.seed, "corpus": "mlaad_tiny",
+               "seed": args.seed, "corpus": corpus,
                "feature": feature, "loss": args.loss,
                "n_matched": len(matched), "n_shifted": len(shifted),
                "codecs": {}}
