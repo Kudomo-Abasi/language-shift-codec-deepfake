@@ -75,7 +75,7 @@ M.Sc. thesis *Language Shift and Channel Compression in Audio Deepfake
 Detection: A Four-Cell Interaction Study* (Near East University, 2026).
 Appendix C of the thesis describes this release.
 
-Archived on Zenodo: v1.0.0 is https://doi.org/10.5281/zenodo.25465739; the
+Archived on Zenodo: v1.0.1 is https://doi.org/10.5281/zenodo.25487839 (v1.0.0: https://doi.org/10.5281/zenodo.25465739); the
 concept DOI https://doi.org/10.5281/zenodo.25465738 resolves to the latest version.
 
 ## Contents
